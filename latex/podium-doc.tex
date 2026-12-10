@@ -1,0 +1,83 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{lmodern,microtype,xcolor,booktabs}
+\usepackage[colorlinks,urlcolor=blue!60!black,linkcolor=blue!60!black]{hyperref}
+\newcommand\pkg[1]{\textsf{#1}}
+\newcommand\cs[1]{\texttt{\textbackslash#1}}
+\title{The \pkg{podium} package\\[.3em]\large Speaker notes hidden inside the PDF}
+\author{László Ákos Kun\\\url{https://github.com/Laxi03/podium}}
+\date{Version 1.0 \quad 2026-12-10}
+\begin{document}
+\maketitle
+
+\section{Purpose}
+Beamer can show speaker notes only on extra pages or on a second screen
+(\texttt{show notes on second screen}). Both change the PDF itself, so a talk
+usually needs two PDFs: one to present and one to hand in.
+
+\pkg{podium} stores every \cs{note} \emph{inside} the PDF in a form that no PDF
+viewer draws. The PDF looks exactly like the slides in every viewer, so one
+file is enough. A presenter application, such as
+\href{https://github.com/Laxi03/podium}{Podium} (macOS app, and a browser
+version for Windows and Linux), reads the notes and shows them next to the
+current and next slide, together with a timer.
+
+\section{Usage}
+\begin{verbatim}
+\documentclass{beamer}
+\usepackage{podium}
+
+\begin{frame}{Results}
+  ...
+  \note{Mention the **sample size** first.}
+  \note[item]{Then the main finding}
+  \note<2>{Only on the second overlay step}
+\end{frame}
+\end{verbatim}
+
+Beamer's \cs{note} is redefined, so existing talks work unchanged.
+
+\medskip
+\begin{tabular}{@{}ll@{}}
+\toprule
+You write & The presenter shows \\
+\midrule
+\verb|\note{Say hello.}| & the note on that frame \\
+\verb|\note[item]{First point}| & a bullet point \\
+\verb|\note<2>{Only now}| & the note on overlay step 2 only \\
+\verb|\note{Line one\\ line two}| & a line break \\
+\verb|\note{\textbf{bold}, \emph{italic}}| & bold, italic \\
+\verb|\note{**bold**, *italic*}| & Markdown works too \\
+\bottomrule
+\end{tabular}
+
+\medskip
+\cs{podiumnote}\texttt{<overlay>\{text\}} does the same as \cs{note} and can be
+used where Beamer's own \cs{note} should stay untouched.
+
+\section{Options}
+\begin{description}
+\item[\texttt{hide}] compile without notes: \verb|\usepackage[hide]{podium}|.
+\end{description}
+
+\section{How it works}
+Each note becomes a link annotation (\texttt{/Subtype /Link}) of zero size,
+with no border (\texttt{/Border [0 0 0]}) and the hidden flag set
+(\texttt{/F 2}). Its \texttt{/Contents} is the text of the note, encoded as
+UTF-8, written in hexadecimal and prefixed with \texttt{podium:}. The note is
+stored as written in the source, so presenter applications can render the
+common markup (\cs{textbf}, \cs{emph}, \verb|\\|, \cs{item}) and Markdown.
+
+PDF viewers never render link annotations, and unlike text annotations they are
+not shown as note icons. Some viewers, Preview on macOS among them, ignore the
+hidden flag on text annotations.
+
+The package works with pdf\LaTeX, Lua\LaTeX\ and Xe\LaTeX, including non-ASCII
+text. It requires \pkg{iftex} and a \LaTeX\ kernel with \pkg{expl3}
+(2020 or later).
+
+\section{License}
+Copyright \copyright\ 2026 László Ákos Kun. Released under the MIT License.
+Bug reports: \url{https://github.com/Laxi03/podium/issues}.
+\end{document}

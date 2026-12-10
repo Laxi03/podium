@@ -1,9 +1,13 @@
-%% podium.sty -- invisible speaker notes for the Podium presenter
+%% podium.sty -- speaker notes hidden inside the PDF, for the Podium presenter
+%% Copyright (c) 2026 Laszlo Akos Kun
+%% Released under the MIT License. See README.md.
+%% https://github.com/Laxi03/podium
+%%
 %% Notes are stored in the PDF as hidden, zero-size annotations that
 %% no PDF viewer draws, so one PDF can be both handed in and presented.
 %% Works with pdfLaTeX, LuaLaTeX and XeLaTeX.
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{podium}[2026/12/10 v0.1 Invisible speaker notes for Podium]
+\ProvidesPackage{podium}[2026/12/10 v1.0 Speaker notes hidden inside the PDF]
 \RequirePackage{iftex}
 \newif\ifpodium@hide
 \DeclareOption{hide}{\podium@hidetrue}

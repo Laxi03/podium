@@ -1,0 +1,156 @@
+%% beamerthemePodium.sty -- a clean, neutral Beamer theme that works with Podium
+%%
+%% Usage:   \usetheme{Podium}
+%% Options: nonumbers       no slide number in the footer
+%%          nologo          no logo on the title page
+%%
+%% Customise in the preamble:
+%%   \definecolor{accent}{RGB}{168,0,43}   main colour (titles, bars, bullets)
+%%   \podiumlogo{logo.pdf}                 your logo (PDF, PNG or JPG)
+%%   \podiumfooter{Your Institution}       left-hand footer text
+%%
+%% Speaker notes: podium.sty is loaded automatically, so \note{...} stays
+%% invisible in the PDF and appears in the Podium presenter view.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamerthemePodium}[2026/12/10 v1.0 Neutral Beamer theme for Podium]
+
+\newif\ifpodiumtheme@numbers \podiumtheme@numberstrue
+\newif\ifpodiumtheme@logo    \podiumtheme@logotrue
+\DeclareOptionBeamer{nonumbers}{\podiumtheme@numbersfalse}
+\DeclareOptionBeamer{nologo}{\podiumtheme@logofalse}
+\ProcessOptionsBeamer
+
+%% ---------------------------------------------------------------- packages
+\RequirePackage[T1]{fontenc}
+\RequirePackage{graphicx}
+\RequirePackage{tikz}
+\RequirePackage{podium}
+
+%% ---------------------------------------------------------------- colours
+\definecolor{accent}{RGB}{168,0,43}
+\definecolor{ink}{RGB}{33,33,38}
+\definecolor{muted}{RGB}{120,122,130}
+\definecolor{rule}{RGB}{225,226,230}
+
+\setbeamercolor{normal text}{fg=ink}
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{title}{fg=ink}
+\setbeamercolor{subtitle}{fg=muted}
+\setbeamercolor{frametitle}{fg=ink}
+\setbeamercolor{framesubtitle}{fg=muted}
+\setbeamercolor{item}{fg=accent}
+\setbeamercolor{section in toc}{fg=ink}
+\setbeamercolor{block title}{fg=white,bg=accent}
+\setbeamercolor{block body}{fg=ink,bg=accent!5}
+\setbeamercolor{alerted text}{fg=accent}
+\setbeamercolor{footer}{fg=muted}
+
+%% ---------------------------------------------------------------- fonts
+\usefonttheme{professionalfonts}
+\setbeamerfont{title}{size=\LARGE,series=\bfseries}
+\setbeamerfont{subtitle}{size=\large}
+\setbeamerfont{author}{size=\normalsize}
+\setbeamerfont{institute}{size=\small}
+\setbeamerfont{date}{size=\small}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamerfont{framesubtitle}{size=\normalsize,series=\mdseries}
+\setbeamerfont{footer}{size=\scriptsize}
+\setbeamerfont{block title}{series=\bfseries}
+
+%% ---------------------------------------------------------------- labels
+%% Change any label with \renewcommand, e.g. \renewcommand\podiumThanksText{Thanks!}
+  \newcommand\podiumTocTitle{Outline}
+  \newcommand\podiumThanksText{Thank you for your attention!}
+  \newcommand\podiumQuestionsText{Questions?}
+  \newcommand\podiumRefTitle{References}
+
+%% ---------------------------------------------------------------- logo and footer text
+\def\podiumtheme@logo{}
+\IfFileExists{logo.pdf}{\def\podiumtheme@logo{logo.pdf}}{}
+\newcommand\podiumlogo[1]{\def\podiumtheme@logo{#1}}
+\def\podiumtheme@footer{\insertshortinstitute}
+\newcommand\podiumfooter[1]{\def\podiumtheme@footer{#1}}
+\newcommand\podiumtheme@showlogo[1]{%
+  \ifpodiumtheme@logo\ifx\podiumtheme@logo\@empty\else
+    \includegraphics[height=#1]{\podiumtheme@logo}%
+  \fi\fi}
+
+%% ---------------------------------------------------------------- inner theme
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}{\raisebox{.15ex}{\tikz\fill[accent](0,0)circle(.22em);}}
+\setbeamertemplate{itemize subitem}{\raisebox{.2ex}{\tikz\draw[accent,line width=.5pt](0,0)circle(.18em);}}
+\setbeamertemplate{enumerate items}[default]
+\setbeamertemplate{blocks}[rounded]
+\setbeamertemplate{bibliography item}[text]
+\setbeamertemplate{section in toc}{%
+  {\color{accent}\bfseries\inserttocsectionnumber.}\enspace\inserttocsection\par}
+
+\setbeamertemplate{frametitle}{%
+  \vskip1.1em
+  \begin{beamercolorbox}[wd=\textwidth,leftskip=0pt]{frametitle}
+    {\color{accent}\rule[.15em]{1.6em}{2.4pt}}\par\vskip.35em
+    \usebeamerfont{frametitle}\insertframetitle\par
+    \ifx\insertframesubtitle\@empty\else
+      \vskip.2em{\usebeamerfont{framesubtitle}\usebeamercolor[fg]{framesubtitle}\insertframesubtitle\par}%
+    \fi
+  \end{beamercolorbox}\vskip.4em}
+
+\setbeamertemplate{title page}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[accent] (current page.north west) rectangle ([xshift=6pt]current page.south west);
+    \node[anchor=north east,inner sep=0pt] at ([xshift=-1cm,yshift=-.9cm]current page.north east)
+      {\podiumtheme@showlogo{.9cm}};
+  \end{tikzpicture}%
+  \vfill
+  \begin{minipage}{.86\textwidth}
+    {\usebeamerfont{title}\usebeamercolor[fg]{title}\raggedright\inserttitle\par}
+    \ifx\insertsubtitle\@empty\else
+      \vskip.6em{\usebeamerfont{subtitle}\usebeamercolor[fg]{subtitle}\insertsubtitle\par}%
+    \fi
+    \vskip1em{\color{accent}\rule{2.4em}{2.4pt}}\vskip1em
+    {\usebeamerfont{author}\insertauthor\par}
+    \vskip.3em{\usebeamerfont{institute}\usebeamercolor[fg]{footer}\insertinstitute\par}
+    \vskip.3em{\usebeamerfont{date}\usebeamercolor[fg]{footer}\insertdate\par}
+  \end{minipage}
+  \vfill}
+
+\setbeamertemplate{footline}{%
+  \begin{tikzpicture}[x=\paperwidth,y=\paperwidth,inner sep=0pt]
+    \useasboundingbox (0,0) rectangle (1,.06);
+    \draw[rule,line width=.4pt] (.035,.045) -- (.965,.045);
+    \node[anchor=west,font=\usebeamerfont{footer},text=muted] at (.035,.025)
+      {\podiumtheme@footer};
+    \node[font=\usebeamerfont{footer},text=muted] at (.5,.025) {\insertshorttitle};
+    \ifpodiumtheme@numbers
+      \node[anchor=east,font=\usebeamerfont{footer}\bfseries,text=accent] at (.965,.025)
+        {\insertframenumber\,\textcolor{muted}{\mdseries/\,\inserttotalframenumber}};
+    \fi
+  \end{tikzpicture}}
+
+%% ---------------------------------------------------------------- ready-made slides
+%% \tocframe                         table of contents
+%% \thanksframe  /  \thanksframe[Your own text]
+%% Every \section starts with a divider slide automatically.
+\newcommand\tocframe{\begin{frame}{\podiumTocTitle}\tableofcontents\end{frame}}
+\newcommand\thanksframe[1][\podiumThanksText]{%
+  \begin{frame}[plain]
+    \begin{tikzpicture}[remember picture,overlay]
+      \fill[accent] (current page.north west) rectangle ([xshift=6pt]current page.south west);
+    \end{tikzpicture}%
+    \vfill\centering
+    {\usebeamerfont{title}\usebeamercolor[fg]{title}#1\par}
+    \vskip1em{\color{accent}\rule{2.4em}{2.4pt}}\par
+    \vskip1em{\usebeamerfont{institute}\usebeamercolor[fg]{footer}\insertauthor\par}
+    \vfill
+  \end{frame}}
+\AtBeginSection[]{%
+  \begin{frame}[plain,noframenumbering]
+    \begin{tikzpicture}[remember picture,overlay]
+      \fill[accent] (current page.north west) rectangle ([xshift=6pt]current page.south west);
+    \end{tikzpicture}%
+    \vfill
+    {\usebeamerfont{frametitle}\color{accent}\Large\insertsectionnumber\par}
+    \vskip.3em{\usebeamerfont{title}\usebeamercolor[fg]{title}\insertsectionhead\par}
+    \vfill
+  \end{frame}}
+\endinput

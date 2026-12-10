@@ -1,0 +1,18 @@
+\documentclass{beamer}
+\usepackage[T1]{fontenc}
+\usepackage{podium}
+\begin{document}
+\begin{frame}{Első dia}
+  Szia világ!
+  \note{Köszönj **mindenkinek**. Árvíztűrő tükörfúrógép\\ második sor}
+\end{frame}
+\begin{frame}{Overlay}
+  \begin{itemize}
+  \item<1-> egy
+  \item<2-> kettő
+  \end{itemize}
+  \note[item]{első pont}
+  \note[item]{\textbf{második} pont, 50\% (zárójel) \emph{dőlt}}
+  \note<2>{Csak a második lépésnél}
+\end{frame}
+\end{document}

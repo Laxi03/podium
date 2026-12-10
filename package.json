@@ -1,0 +1,49 @@
+{
+  "name": "podium",
+  "productName": "Podium",
+  "version": "1.0.0",
+  "description": "A PowerPoint-style presenter view for LaTeX Beamer PDFs: timer, current and next slide, speaker notes.",
+  "main": "main.js",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --mac dir",
+    "dist": "electron-builder --mac dmg zip --arm64 --x64 --publish never"
+  },
+  "dependencies": {
+    "pdfjs-dist": "3.11.174"
+  },
+  "devDependencies": {
+    "electron": "33.2.1",
+    "electron-builder": "25.1.8"
+  },
+  "build": {
+    "appId": "io.github.podium-presenter",
+    "productName": "Podium",
+    "asar": false,
+    "artifactName": "Podium-${version}-${arch}.${ext}",
+    "afterPack": "build/afterPack.js",
+    "directories": { "output": "dist", "buildResources": "build" },
+    "files": [
+      "main.js",
+      "preload.js",
+      "app/**/*",
+      "node_modules/pdfjs-dist/build/pdf.min.js",
+      "node_modules/pdfjs-dist/build/pdf.worker.min.js",
+      "node_modules/pdfjs-dist/package.json"
+    ],
+    "mac": {
+      "category": "public.app-category.productivity",
+      "icon": "build/icon.png",
+      "darkModeSupport": true,
+      "minimumSystemVersion": "11.0"
+    },
+    "dmg": {
+      "title": "Podium ${version}"
+    },
+    "fileAssociations": [
+      { "ext": "pdf", "name": "PDF presentation", "role": "Viewer", "rank": "Alternate" }
+    ]
+  }
+}

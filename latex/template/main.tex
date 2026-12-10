@@ -1,0 +1,101 @@
+%% Podium Beamer template
+%% Compile with pdfLaTeX, LuaLaTeX or XeLaTeX (on Overleaf: upload this whole folder).
+%% Present the PDF with Podium to see the speaker notes. In any other viewer they stay invisible.
+\documentclass[aspectratio=169]{beamer}   % use aspectratio=43 for 4:3
+
+\usetheme{Podium}                % options: nonumbers, nologo
+% \definecolor{accent}{RGB}{0,90,160}   % your own main colour
+% \podiumlogo{my-logo.png}              % your own logo (logo.pdf is used by default)
+\podiumfooter{Your Institution}
+
+\usepackage{amsmath}
+
+\title[Short title for the footer]{The Title of Your Talk}
+\subtitle{An optional subtitle}
+\author{Firstname Lastname}
+\institute{Department, Your Institution}
+\date{\today}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+  \note{Greet the audience and introduce yourself in one sentence.}
+\end{frame}
+
+\tocframe
+
+\section{Introduction}
+
+\begin{frame}{Motivation}
+  \begin{itemize}
+    \item \textbf{Problem} \quad What is missing today?
+    \item \textbf{Idea} \quad What do you propose?
+    \item \textbf{Result} \quad What did you find?
+  \end{itemize}
+  \note[item]{Notes like this one only appear in Podium's presenter view.}
+  \note[item]{Nothing is drawn in the PDF, so you can hand in this exact file.}
+\end{frame}
+
+\begin{frame}{Step by step}{Overlays work as usual}
+  \begin{enumerate}
+    \item<1-> First point
+    \item<2-> Second point
+    \item<3-> Third point
+  \end{enumerate}
+  \note<1>{This note shows on the first step only.}
+  \note<2->{From the second step on, this one shows.}
+\end{frame}
+
+\section{Results}
+
+\begin{frame}{A chart}
+  \centering
+  \begin{tikzpicture}[x=.4cm,y=.9cm]
+    \draw[muted] (0,0) -- (25,0);
+    \foreach \x in {0,5,...,25}{\draw[muted] (\x,0) -- ++(0,-.1); \node[below,muted,font=\small] at (\x,-.1) {\x};}
+    \foreach \y/\v/\lab/\shade in {3/22.2/Method A/100, 2/11.4/Method B/35, 1/8.1/Baseline/35}{
+      \fill[accent!\shade] (0,\y-.28) rectangle (\v,\y+.28);
+      \node[left,font=\small] at (-.3,\y) {\lab};
+      \node[right,font=\small\bfseries] at (\v+.15,\y) {\v};}
+  \end{tikzpicture}\par\medskip
+  Method A is \alert{twice as good} as the baseline \quad {\color{muted}\small(sample data)}
+  \note{Point at Method A first, then compare with the baseline.}
+\end{frame}
+
+\begin{frame}{Text and image side by side}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.48\textwidth}
+      \begin{block}{Definition}
+        The sample standard deviation is
+        \[ s=\sqrt{\tfrac{1}{n-1}\textstyle\sum_{i=1}^{n}(x_i-\bar x)^2}. \]
+      \end{block}
+    \end{column}
+    \begin{column}{.46\textwidth}
+      \centering
+      \includegraphics[width=.8\linewidth]{logo.pdf}\par\smallskip
+      {\small\color{muted} Replace with your figure}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\section{Conclusion}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item One take-away per line.
+    \item Keep it to three.
+    \item End with what the audience should do next.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{\podiumRefTitle}
+  \begin{thebibliography}{9}
+    \bibitem{tantau} T.~Tantau, J.~Wright, V.~Miletić.
+      \emph{The beamer class}. User guide, CTAN.
+  \end{thebibliography}
+\end{frame}
+
+\thanksframe
+
+\end{document}

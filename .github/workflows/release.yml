@@ -2,17 +2,24 @@
 #   git tag v1.0.0 && git push origin v1.0.0
 name: Release
 
+# To (re)build the files of an existing release: Actions > Release > Run workflow,
+# and enter its tag (e.g. v1.0.0).
 on:
   push:
     tags: ['v*']
   workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag to attach the files to (empty: only build)'
+        required: false
+        default: ''
 
 permissions:
   contents: write
 
 jobs:
   build:
-    runs-on: macos-14
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
 
@@ -48,8 +55,9 @@ jobs:
           (cd latex && zip -r ../dist/Podium-Beamer-template.zip template -x '*.aux' '*.log' '*.nav' '*.out' '*.snm' '*.toc')
 
       - uses: softprops/action-gh-release@v2
-        if: startsWith(github.ref, 'refs/tags/')
+        if: startsWith(github.ref, 'refs/tags/') || inputs.tag != ''
         with:
+          tag_name: ${{ inputs.tag || github.ref_name }}
           files: |
             dist/*.dmg
             dist/*.zip
@@ -59,7 +67,7 @@ jobs:
           generate_release_notes: true
 
       - uses: actions/upload-artifact@v4
-        if: ${{ !startsWith(github.ref, 'refs/tags/') }}
+        if: ${{ !startsWith(github.ref, 'refs/tags/') && inputs.tag == '' }}
         with:
           name: podium-build
           path: |

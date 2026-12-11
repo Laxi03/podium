@@ -7,7 +7,7 @@
 \newcommand\cs[1]{\texttt{\textbackslash#1}}
 \title{The \pkg{podium} package\\[.3em]\large Speaker notes hidden inside the PDF}
 \author{László Ákos Kun\\\url{https://github.com/Laxi03/podium}}
-\date{Version 1.0 \quad 2026-12-10}
+\date{Version 1.0 \quad 2026-12-11}
 \begin{document}
 \maketitle
 
@@ -36,7 +36,9 @@ current and next slide, together with a timer.
 \end{frame}
 \end{verbatim}
 
-Beamer's \cs{note} is redefined, so existing talks work unchanged.
+Beamer's \cs{note} is redefined, so existing talks work unchanged. Write the
+notes inside the frame they belong to: a \cs{note} placed between two frames is
+attached to the next one.
 
 \medskip
 \begin{tabular}{@{}ll@{}}
@@ -54,7 +56,9 @@ You write & The presenter shows \\
 
 \medskip
 \cs{podiumnote}\texttt{<overlay>\{text\}} does the same as \cs{note} and can be
-used where Beamer's own \cs{note} should stay untouched.
+used where Beamer's own \cs{note} should stay untouched. Outside Beamer (for
+example in an \texttt{article}), \cs{podiumnote}\texttt{\{text\}} attaches a
+note to the current page; overlay specifications are then not available.
 
 \section{Options}
 \begin{description}

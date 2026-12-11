@@ -7,7 +7,7 @@
 %% no PDF viewer draws, so one PDF can be both handed in and presented.
 %% Works with pdfLaTeX, LuaLaTeX and XeLaTeX.
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{podium}[2026/12/10 v1.0 Speaker notes hidden inside the PDF]
+\ProvidesPackage{podium}[2026/12/11 v1.0 Speaker notes hidden inside the PDF]
 \RequirePackage{iftex}
 \newif\ifpodium@hide
 \DeclareOption{hide}{\podium@hidetrue}
@@ -32,11 +32,20 @@
   \else
     \pdfannot width 0pt height 0pt depth 0pt {\podium@spec}%
   \fi\fi}
-\ifpodium@hide
-  \newcommand<>\podiumnote[1]{}
-\else
-  \newcommand<>\podiumnote[1]{\only#2{\podium@annot{#1}}}
-\fi
+\@ifclassloaded{beamer}{%
+  \ifpodium@hide
+    \newcommand<>\podiumnote[1]{}
+  \else
+    \newcommand<>\podiumnote[1]{\only#2{\podium@annot{#1}}}
+  \fi
+}{%
+  % Outside Beamer there are no overlays: \podiumnote{...} takes one argument.
+  \ifpodium@hide
+    \newcommand\podiumnote[1]{}
+  \else
+    \newcommand\podiumnote[1]{\podium@annot{#1}}
+  \fi
+}
 %% Keep writing \note{...} as usual: it goes into the hidden notes.
 \AtBeginDocument{%
   \@ifclassloaded{beamer}{%

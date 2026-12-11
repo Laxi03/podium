@@ -1,5 +1,9 @@
 # Changelog
 
+## podium.sty on CTAN
+
+- `podium.sty` 1.0 is published on CTAN as `podium` (`macros/latex/contrib/beamer-contrib/podium`), and reaches TeX Live and MiKTeX from there.
+
 ## 1.1.0
 
 - Native apps for Windows (installer, x64 and ARM) and Linux (AppImage and .deb), built from the same code as the Mac app.

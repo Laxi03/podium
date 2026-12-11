@@ -9,3 +9,6 @@ dist/
 *.toc
 *.vrb
 *.synctex.gz
+
+# Mac App Store provisioning profile (decoded from a secret in CI)
+build/*.provisionprofile

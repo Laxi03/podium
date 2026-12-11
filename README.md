@@ -13,6 +13,7 @@
   <a href="https://github.com/Laxi03/podium/releases/latest"><img src="https://img.shields.io/github/v/release/Laxi03/podium?label=download&color=a8002b" alt="Latest release"></a>
   <img src="https://img.shields.io/badge/macOS-11%2B-111?logo=apple&logoColor=white" alt="macOS 11+">
   <img src="https://img.shields.io/badge/Windows%20%7C%20Linux-app-111" alt="Windows and Linux app">
+  <a href="https://ctan.org/pkg/podium"><img src="https://img.shields.io/ctan/v/podium?label=CTAN&color=444" alt="podium on CTAN"></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/Laxi03/podium?color=444" alt="MIT license"></a>
 </p>
 
@@ -120,13 +121,15 @@ Keep using `\note` exactly as before. Nothing is drawn in the PDF, and the notes
 
 ### Getting `podium.sty`
 
-- **TeX Live and MiKTeX (via CTAN):** `podium` was submitted to [CTAN](https://ctan.org) in December 2026 and is waiting for review. Once it is listed at [ctan.org/pkg/podium](https://ctan.org/pkg/podium), update your distribution (`tlmgr update --self --all`, or the MiKTeX console) and `\usepackage{podium}` works in every document, with no file to copy.
-- **Install it for all your documents now** (macOS and Linux):
+- **TeX Live and MiKTeX:** `podium` is on [CTAN](https://ctan.org/pkg/podium). Update your distribution (`tlmgr update --self --all`, or *Check for updates* in the MiKTeX console) and `\usepackage{podium}` works in every document, with no file to copy. New CTAN packages reach TeX Live and MiKTeX within a few days.
+- **Without updating your distribution** (macOS and Linux):
   ```bash
   dir="$(kpsewhich -var-value TEXMFHOME)/tex/latex/podium"
   mkdir -p "$dir" && curl -fsSL -o "$dir/podium.sty" https://raw.githubusercontent.com/Laxi03/podium/main/latex/podium.sty
   ```
 - **One project / Overleaf:** put [`podium.sty`](latex/podium.sty) next to your `.tex` file, or upload it to the Overleaf project. (Overleaf updates its TeX Live once a year, so this stays the way there until then.)
+
+Documentation: [`podium-doc.pdf`](latex/podium-doc.pdf).
 
 **Starting fresh?** [`latex/template`](latex/template) is a clean, ready-to-use Beamer theme with title page, footer, logo slot, section dividers and a closing slide, with `podium.sty` built in. Upload the folder to Overleaf or copy it locally, then change the title, colour and logo.
 

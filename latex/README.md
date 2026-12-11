@@ -7,9 +7,9 @@
 
 ## Install
 
-**From CTAN (TeX Live, MiKTeX).** `podium` was submitted to CTAN in December 2026 and is waiting for review. Once it is listed at [ctan.org/pkg/podium](https://ctan.org/pkg/podium), update your distribution (`tlmgr update --self --all`, or the MiKTeX console) and `\usepackage{podium}` works everywhere.
+**From CTAN (TeX Live, MiKTeX).** `podium` is on [CTAN](https://ctan.org/pkg/podium), in `macros/latex/contrib/beamer-contrib/podium`. Update your distribution (`tlmgr update --self --all`, or *Check for updates* in the MiKTeX console) and `\usepackage{podium}` works everywhere. New CTAN packages reach TeX Live and MiKTeX within a few days.
 
-**For all your documents, right now** (macOS and Linux): copy it into your personal texmf tree.
+**Without updating your distribution** (macOS and Linux): copy it into your personal texmf tree.
 
 ```bash
 dir="$(kpsewhich -var-value TEXMFHOME)/tex/latex/podium"
@@ -20,7 +20,7 @@ On Windows with MiKTeX, put it in a folder registered as a root in the MiKTeX co
 
 **For one project:** copy `podium.sty` next to your `.tex` file. On Overleaf, upload it to the project.
 
-Documentation: [`podium-doc.tex`](podium-doc.tex) (compiled PDF on CTAN once listed).
+Documentation: [`podium-doc.pdf`](podium-doc.pdf) (source: [`podium-doc.tex`](podium-doc.tex)), also on [CTAN](https://ctan.org/pkg/podium).
 
 ## Use
 

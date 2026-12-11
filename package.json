@@ -24,6 +24,7 @@
     "appId": "io.github.podium-presenter",
     "productName": "Podium",
     "asar": false,
+    "npmRebuild": false,
     "artifactName": "Podium-${version}-${arch}.${ext}",
     "afterPack": "build/afterPack.js",
     "directories": {

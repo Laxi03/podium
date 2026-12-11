@@ -1,8 +1,9 @@
-// Bridge between the presenter page and the Mac app.
+// Bridge between the presenter page and the desktop app.
 const { contextBridge, ipcRenderer } = require('electron');
 
 contextBridge.exposeInMainWorld('podium', {
   isApp: true,
+  platform: process.platform,   // 'darwin' | 'win32' | 'linux'
   // Native "Open PDF" dialog. Resolves to { name, path, data } or null.
   openDialog: () => ipcRenderer.invoke('open-dialog'),
   // PDF opened from Finder, the Dock icon, "Open With" or File > Open Recent.

@@ -1,9 +1,9 @@
-# Builds the Mac app and publishes a GitHub release when a version tag is pushed:
-#   git tag v1.0.0 && git push origin v1.0.0
+# Builds Podium for macOS, Windows and Linux.
+# - Push a version tag (or create a release on GitHub with a new tag): files are attached to it.
+# - Actions > Release > Run workflow: enter an existing release tag to (re)attach its files,
+#   or leave it empty to only build; the files are then kept as a run artifact for testing.
 name: Release
 
-# To (re)build the files of an existing release: Actions > Release > Run workflow,
-# and enter its tag (e.g. v1.0.0).
 on:
   push:
     tags: ['v*']
@@ -19,7 +19,28 @@ permissions:
 
 jobs:
   build:
-    runs-on: macos-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-latest
+            name: mac
+            script: dist
+            files: |
+              dist/*.dmg
+              dist/*.zip
+          - os: windows-latest
+            name: windows
+            script: dist:win
+            files: |
+              dist/*.exe
+          - os: ubuntu-latest
+            name: linux
+            script: dist:linux
+            files: |
+              dist/*.AppImage
+              dist/*.deb
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
 
@@ -30,7 +51,8 @@ jobs:
       - name: Install
         run: npm install --no-audit --no-fund
 
-      - name: Build Podium.dmg (Apple Silicon + Intel)
+      - name: Build
+        shell: bash
         env:
           MAC_CERT_P12_BASE64: ${{ secrets.MAC_CERT_P12_BASE64 }}
           MAC_CERT_PASSWORD: ${{ secrets.MAC_CERT_PASSWORD }}
@@ -38,17 +60,18 @@ jobs:
           APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
         run: |
-          # Optional Developer ID signing: only used when the secrets exist.
-          if [ -n "$MAC_CERT_P12_BASE64" ]; then
+          # Optional macOS Developer ID signing: only used when the secrets exist.
+          if [ "${{ matrix.name }}" = "mac" ] && [ -n "$MAC_CERT_P12_BASE64" ]; then
             export CSC_LINK="$MAC_CERT_P12_BASE64"
             export CSC_KEY_PASSWORD="$MAC_CERT_PASSWORD"
           else
             export CSC_IDENTITY_AUTO_DISCOVERY=false
             unset APPLE_ID APPLE_APP_SPECIFIC_PASSWORD APPLE_TEAM_ID
           fi
-          npm run dist
+          npm run ${{ matrix.script }}
 
       - name: Add the browser version and the LaTeX package
+        if: matrix.name == 'mac'
         run: |
           cp app/index.html dist/Podium.html
           cp latex/podium.sty dist/podium.sty
@@ -59,17 +82,15 @@ jobs:
         with:
           tag_name: ${{ inputs.tag || github.ref_name }}
           files: |
-            dist/*.dmg
-            dist/*.zip
+            ${{ matrix.files }}
             dist/Podium.html
             dist/podium.sty
             dist/Podium-Beamer-template.zip
+          fail_on_unmatched_files: false
           generate_release_notes: true
 
       - uses: actions/upload-artifact@v4
         if: ${{ !startsWith(github.ref, 'refs/tags/') && inputs.tag == '' }}
         with:
-          name: podium-build
-          path: |
-            dist/*.dmg
-            dist/Podium.html
+          name: podium-${{ matrix.name }}
+          path: ${{ matrix.files }}

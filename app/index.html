@@ -73,7 +73,9 @@ footer{display:flex;align-items:center;justify-content:center;gap:12px;padding:0
 .keys kbd{font:inherit;color:var(--mute);background:var(--panel2);border:1px solid var(--line);border-radius:5px;padding:0 5px}
 #toast{position:fixed;bottom:76px;left:50%;transform:translateX(-50%) translateY(10px);background:#222733;border:1px solid #323846;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.25s}
 #toast.show{opacity:1;transform:translateX(-50%)}
-body.app header{padding-left:96px;-webkit-app-region:drag}
+body.app header{-webkit-app-region:drag}
+body.app.mac header{padding-left:96px}
+body.app.win header{padding-right:156px}
 body.app header button,body.app header input,body.app header label{-webkit-app-region:no-drag}
 body.app #start{-webkit-app-region:drag}body.app .drop{-webkit-app-region:no-drag}
 body.app{user-select:none}body.app #notes{user-select:text}
@@ -154,7 +156,9 @@ body.app{user-select:none}body.app #notes{user-select:text}
 {
 const $ = id => document.getElementById(id);
 const APP = !!(window.podium && window.podium.isApp);
-if (APP) document.body.classList.add('app');
+const PLATFORM = APP ? (window.podium.platform === 'darwin' ? 'mac' : window.podium.platform === 'win32' ? 'win' : 'linux') : '';
+if (APP) document.body.classList.add('app', PLATFORM);
+const MOD = PLATFORM === 'mac' ? '⌘' : 'Ctrl+';
 const ICON_PLAY = '<svg class="i" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>';
 const ICON_PAUSE = '<svg class="i" viewBox="0 0 24 24"><path d="M8 4v16M16 4v16"/></svg>';
 const store = {
@@ -383,6 +387,9 @@ setInterval(tick, 250);
 
 /* ---------- input ---------- */
 function onKey(e){
+  if (APP && (e.metaKey || e.ctrlKey) && (e.key === 'o' || e.key === 'O') && PLATFORM !== 'mac') {
+    e.preventDefault(); window.podium.openDialog().then(f => { if (f) loadBytes(f.name, f.data); }); return;
+  }
   if (!pdf || e.target.tagName === 'INPUT') return;
   const k = e.key;
   if (['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(k) && !e.metaKey && !e.ctrlKey) { e.preventDefault(); go(cur + 1); }
@@ -417,8 +424,8 @@ $('openBtn').onclick = async () => {
 if (APP) {
   window.podium.onOpenFile(f => loadBytes(f.name, f.data));
   window.podium.onTogglePresent(() => { if (pdf) present(); });
-  document.querySelector('.keys').innerHTML = '<kbd>←</kbd> <kbd>→</kbd> navigate · <kbd>B</kbd> black · <kbd>T</kbd> timer · <kbd>⌘↩</kbd> present · <kbd>esc</kbd> end';
-  document.querySelector('.drop p').textContent = 'Drop a Beamer PDF here, or press ⌘O';
+  document.querySelector('.keys').innerHTML = '<kbd>←</kbd> <kbd>→</kbd> navigate · <kbd>B</kbd> black · <kbd>T</kbd> timer · <kbd>' + MOD + (PLATFORM === 'mac' ? '↩' : 'Enter') + '</kbd> present · <kbd>esc</kbd> end';
+  document.querySelector('.drop p').textContent = 'Drop a Beamer PDF here, or press ' + MOD + 'O';
 }
 $('file').onchange = e => load(e.target.files[0]);
 const drop = $('drop');

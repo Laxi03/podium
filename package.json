@@ -1,7 +1,7 @@
 {
   "name": "podium",
   "productName": "Podium",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "A PowerPoint-style presenter view for LaTeX Beamer PDFs: timer, current and next slide, speaker notes.",
   "main": "main.js",
   "private": true,
@@ -9,7 +9,9 @@
   "scripts": {
     "start": "electron .",
     "build": "electron-builder --mac dir",
-    "dist": "electron-builder --mac dmg zip --arm64 --x64 --publish never"
+    "dist": "electron-builder --mac dmg zip --arm64 --x64 --publish never",
+    "dist:win": "electron-builder --win nsis --x64 --arm64 --publish never",
+    "dist:linux": "electron-builder --linux AppImage deb --x64 --publish never"
   },
   "dependencies": {
     "pdfjs-dist": "3.11.174"
@@ -24,10 +26,14 @@
     "asar": false,
     "artifactName": "Podium-${version}-${arch}.${ext}",
     "afterPack": "build/afterPack.js",
-    "directories": { "output": "dist", "buildResources": "build" },
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
     "files": [
       "main.js",
       "preload.js",
+      "build/icon.png",
       "app/**/*",
       "node_modules/pdfjs-dist/build/pdf.min.js",
       "node_modules/pdfjs-dist/build/pdf.worker.min.js",
@@ -43,7 +49,40 @@
       "title": "Podium ${version}"
     },
     "fileAssociations": [
-      { "ext": "pdf", "name": "PDF presentation", "role": "Viewer", "rank": "Alternate" }
-    ]
-  }
+      {
+        "ext": "pdf",
+        "name": "PDF presentation",
+        "role": "Viewer",
+        "rank": "Alternate"
+      }
+    ],
+    "win": {
+      "icon": "build/icon.png",
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Podium",
+      "artifactName": "Podium-Setup-${version}-${arch}.${ext}"
+    },
+    "linux": {
+      "icon": "build/icon.png",
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Office",
+      "synopsis": "Presenter view for LaTeX Beamer PDFs",
+      "maintainer": "László Ákos Kun <laszloakoskun@gmail.com>"
+    }
+  },
+  "author": {
+    "name": "László Ákos Kun",
+    "email": "laszloakoskun@gmail.com"
+  },
+  "homepage": "https://laszloakoskun.hu/podium/"
 }

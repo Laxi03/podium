@@ -12,13 +12,13 @@
 <p align="center">
   <a href="https://github.com/Laxi03/podium/releases/latest"><img src="https://img.shields.io/github/v/release/Laxi03/podium?label=download&color=a8002b" alt="Latest release"></a>
   <img src="https://img.shields.io/badge/macOS-11%2B-111?logo=apple&logoColor=white" alt="macOS 11+">
-  <img src="https://img.shields.io/badge/Windows%20%7C%20Linux-browser-111" alt="Windows and Linux in the browser">
+  <img src="https://img.shields.io/badge/Windows%20%7C%20Linux-app-111" alt="Windows and Linux app">
   <a href="LICENSE"><img src="https://img.shields.io/github/license/Laxi03/podium?color=444" alt="MIT license"></a>
 </p>
 
 <p align="center">
   <a href="../../releases/latest"><b>Download for Mac</b></a> ·
-  <a href="../../releases/latest"><b>Podium.html for Windows &amp; Linux</b></a> ·
+  <a href="../../releases/latest"><b>Windows &amp; Linux</b></a> ·
   <a href="latex/README.md"><b>Speaker notes in LaTeX</b></a>
 </p>
 
@@ -28,7 +28,7 @@
 
 ---
 
-A free, open-source **presenter console for LaTeX Beamer** and any other PDF slides: a modern alternative to pdfpc, Pympress and Présentation.app, with a native **macOS app** and a no-install **browser version for Windows and Linux**. Works with PDFs from Overleaf, pdfLaTeX, LuaLaTeX, XeLaTeX and Typst.
+A free, open-source **presenter console for LaTeX Beamer** and any other PDF slides: a modern alternative to pdfpc, Pympress and Présentation.app, with native apps for **macOS, Windows and Linux** and a no-install **browser version**. Works with PDFs from Overleaf, pdfLaTeX, LuaLaTeX, XeLaTeX and Typst.
 
 ## Why
 
@@ -46,7 +46,7 @@ Podium fixes all three. You compile **one PDF**. It looks perfectly clean in eve
 - **Timer that helps.** Set the talk length: a progress line fills the header, turns amber near the end and red when you run over. Click the timer to switch between elapsed and remaining time. **T** pauses it.
 - **Understands Beamer.** The next-slide preview knows about overlays (`\pause`, `<2->`), and slide numbers follow Beamer's frame numbers.
 - **Notes from the PDF itself.** Reads notes written with [`podium.sty`](latex/README.md) (invisible in every viewer), pdfpc notes, and Beamer's notes-on-second-screen pages.
-- **Projector handled for you (Mac app).** ⌘↩ sends the slides full screen to the external display, and the presenter view stays on your laptop. The displays won't go to sleep mid-talk.
+- **Projector handled for you (desktop app).** ⌘↩ (Ctrl+Enter on Windows and Linux) sends the slides full screen to the external display, and the presenter view stays on your laptop. The displays won't go to sleep mid-talk.
 - **Clicker-friendly.** Arrow keys, space, Page Up/Down. **B** blacks out the audience screen.
 - **Private and offline.** No account, no upload, no tracking. The Mac app works without internet.
 
@@ -64,9 +64,20 @@ Podium fixes all three. You compile **one PDF**. It looks perfectly clean in eve
 
 Requires macOS 11 Big Sur or newer.
 
-### Windows and Linux
+### Windows
 
-Download **`Podium.html`** from [Releases](../../releases/latest) and open it in **Chrome or Edge**. There's nothing to install.
+1. Download **`Podium-Setup-x.y.z-x64.exe`** (or `-arm64.exe` for ARM laptops) from [Releases](../../releases/latest) and run it.
+2. **First launch only:** the installer isn't signed yet, so Windows SmartScreen may say *"Windows protected your PC"*. Click **More info → Run anyway**.
+
+Podium then appears in the Start menu and on the desktop, and **Open with → Podium** works on PDFs.
+
+### Linux
+
+Download **`Podium-x.y.z-x86_64.AppImage`** (any distribution: `chmod +x` it and run) or **`Podium-x.y.z-amd64.deb`** (Debian, Ubuntu: `sudo apt install ./Podium-*.deb`) from [Releases](../../releases/latest).
+
+### No install: the browser version
+
+Download **`Podium.html`** from [Releases](../../releases/latest) and open it in **Chrome or Edge**, on any system.
 
 - The first time you press **Present**, allow pop-ups for the file. Chrome and Edge also ask to manage windows across your screens. Allow that too, so the slides open on the projector.
 - Click the audience window or press **F** to make it full screen.
@@ -78,8 +89,8 @@ Firefox and Safari should work too, but they can't put the audience window on th
 
 | Action | Keys |
 |---|---|
-| Open a PDF | **⌘O**, drag it onto the window or the Dock icon, or right-click a PDF → **Open With → Podium** |
-| Start / end the show | **⌘↩** (Mac app) · **F5** · **Present** button · **esc** ends it |
+| Open a PDF | **⌘O** / **Ctrl+O**, drag it onto the window, or right-click a PDF → **Open With → Podium** |
+| Start / end the show | **⌘↩** / **Ctrl+Enter** (desktop app) · **F5** · **Present** button · **esc** ends it |
 | Next / previous | **→ ←**, **space**, **Page Down / Up**, any presentation clicker |
 | First / last slide | **Home / End** |
 | Black screen | **B** or **.** |

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0
+
+- Native apps for Windows (installer, x64 and ARM) and Linux (AppImage and .deb), built from the same code as the Mac app.
+- Double-clicking a PDF while Podium is open loads it in the same window.
+- Ctrl+O and Ctrl+Enter on Windows and Linux.
+
 ## 1.0.0
 
 First release.

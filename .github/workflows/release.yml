@@ -60,15 +60,20 @@ jobs:
           APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
         run: |
-          # Optional macOS Developer ID signing: only used when the secrets exist.
+          # macOS: sign with the Developer ID certificate and notarize with Apple when the
+          # secrets exist; otherwise the app gets an ad-hoc signature (build/afterPack.js).
+          EXTRA=""
           if [ "${{ matrix.name }}" = "mac" ] && [ -n "$MAC_CERT_P12_BASE64" ]; then
             export CSC_LINK="$MAC_CERT_P12_BASE64"
             export CSC_KEY_PASSWORD="$MAC_CERT_PASSWORD"
+            if [ -n "$APPLE_ID" ] && [ -n "$APPLE_APP_SPECIFIC_PASSWORD" ] && [ -n "$APPLE_TEAM_ID" ]; then
+              EXTRA="-c.mac.notarize=true"
+            fi
           else
             export CSC_IDENTITY_AUTO_DISCOVERY=false
             unset APPLE_ID APPLE_APP_SPECIFIC_PASSWORD APPLE_TEAM_ID
           fi
-          npm run ${{ matrix.script }}
+          npm run ${{ matrix.script }} -- $EXTRA
 
       - name: Add the browser version and the LaTeX package
         if: matrix.name == 'mac'

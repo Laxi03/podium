@@ -57,11 +57,7 @@ Podium fixes all three. You compile **one PDF**. It looks perfectly clean in eve
 
 1. Download **`Podium-x.y.z-arm64.dmg`** (Apple Silicon, M1 or newer) or **`Podium-x.y.z-x64.dmg`** (Intel) from [Releases](../../releases/latest).
 2. Open the `.dmg` and drag **Podium** into **Applications**.
-3. **First launch only:** Podium isn't notarized by Apple (that costs a paid developer account), so macOS will warn you.
-   - Open Podium once, then go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway**.
-   - Or run this in Terminal: `xattr -cr /Applications/Podium.app`
-
-   After that it opens like any other app.
+3. Open it. The app is signed with an Apple Developer ID and notarized by Apple, so macOS only asks once whether you want to open an app downloaded from the internet.
 
 Requires macOS 11 Big Sur or newer.
 
@@ -162,7 +158,7 @@ git push origin v1.0.0
 
 The release gets the Mac `.dmg` files (Apple Silicon and Intel), `Podium.html`, `podium.sty` and the Beamer template as a zip.
 
-**Optional: signing and notarization.** With an Apple Developer account you can remove the first-launch warning. Add these repository secrets: `MAC_CERT_P12_BASE64` (Developer ID Application certificate, base64-encoded `.p12`), `MAC_CERT_PASSWORD`, `APPLE_ID`, `APPLE_APP_SPECIFIC_PASSWORD` and `APPLE_TEAM_ID`. The workflow uses them when they are present. See the [electron-builder code signing guide](https://www.electron.build/code-signing).
+**Signing and notarization.** The official Mac builds are signed and notarized. For your own fork, add these repository secrets: `MAC_CERT_P12_BASE64` (Developer ID Application certificate, base64-encoded `.p12`), `MAC_CERT_PASSWORD`, `APPLE_ID`, `APPLE_APP_SPECIFIC_PASSWORD` and `APPLE_TEAM_ID`. The workflow uses them when they are present; without them the app gets an ad-hoc signature and macOS shows the Open Anyway warning. See the [electron-builder code signing guide](https://www.electron.build/code-signing).
 
 ## Project layout
 

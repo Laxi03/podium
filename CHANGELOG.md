@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1
+
+- The Mac app is signed with an Apple Developer ID and notarized by Apple: no more Open Anyway step on first launch.
+
 ## podium.sty on CTAN
 
 - `podium.sty` 1.0 is published on CTAN as `podium` (`macros/latex/contrib/beamer-contrib/podium`), and reaches TeX Live and MiKTeX from there.

@@ -1,7 +1,7 @@
 {
   "name": "podium",
   "productName": "Podium",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "A PowerPoint-style presenter view for LaTeX Beamer PDFs: timer, current and next slide, speaker notes.",
   "main": "main.js",
   "private": true,

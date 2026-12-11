@@ -64,8 +64,21 @@ jobs:
           # secrets exist; otherwise the app gets an ad-hoc signature (build/afterPack.js).
           EXTRA=""
           if [ "${{ matrix.name }}" = "mac" ] && [ -n "$MAC_CERT_P12_BASE64" ]; then
-            export CSC_LINK="$MAC_CERT_P12_BASE64"
-            export CSC_KEY_PASSWORD="$MAC_CERT_PASSWORD"
+            # Decode the certificate to a file (tolerating line breaks or spaces from pasting)
+            # and drop a stray trailing newline from the password.
+            P12="$RUNNER_TEMP/cert.p12"
+            printf '%s' "$MAC_CERT_P12_BASE64" | tr -d ' \r\n' | base64 --decode > "$P12"
+            PW="$(printf '%s' "$MAC_CERT_PASSWORD" | tr -d '\r\n')"
+            echo "Certificate file: $(wc -c < "$P12" | tr -d ' ') bytes, sha256 $(shasum -a 256 "$P12" | cut -c1-12)…"
+            security create-keychain -p ci "$RUNNER_TEMP/check.keychain-db"
+            if security import "$P12" -k "$RUNNER_TEMP/check.keychain-db" -P "$PW" >/dev/null; then
+              echo "Certificate and password match."
+            else
+              echo "::error::The certificate could not be opened with MAC_CERT_PASSWORD."
+            fi
+            security delete-keychain "$RUNNER_TEMP/check.keychain-db"
+            export CSC_LINK="$P12"
+            export CSC_KEY_PASSWORD="$PW"
             if [ -n "$APPLE_ID" ] && [ -n "$APPLE_APP_SPECIFIC_PASSWORD" ] && [ -n "$APPLE_TEAM_ID" ]; then
               EXTRA="-c.mac.notarize=true"
             fi

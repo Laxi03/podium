@@ -91,8 +91,6 @@ The timer starts by itself when you start the show. Podium remembers the talk le
 
 ## Speaker notes
 
-Put [`podium.sty`](latex/podium.sty) next to your `.tex` file:
-
 ```latex
 \documentclass{beamer}
 \usepackage{podium}
@@ -108,6 +106,16 @@ Put [`podium.sty`](latex/podium.sty) next to your `.tex` file:
 ```
 
 Keep using `\note` exactly as before. Nothing is drawn in the PDF, and the notes appear in Podium. It works with pdfLaTeX, LuaLaTeX and XeLaTeX, accented characters included. See the [LaTeX guide](latex/README.md) for details.
+
+### Getting `podium.sty`
+
+- **TeX Live and MiKTeX (via CTAN):** `podium` was submitted to [CTAN](https://ctan.org) in December 2026 and is waiting for review. Once it is listed at [ctan.org/pkg/podium](https://ctan.org/pkg/podium), update your distribution (`tlmgr update --self --all`, or the MiKTeX console) and `\usepackage{podium}` works in every document, with no file to copy.
+- **Install it for all your documents now** (macOS and Linux):
+  ```bash
+  dir="$(kpsewhich -var-value TEXMFHOME)/tex/latex/podium"
+  mkdir -p "$dir" && curl -fsSL -o "$dir/podium.sty" https://raw.githubusercontent.com/Laxi03/podium/main/latex/podium.sty
+  ```
+- **One project / Overleaf:** put [`podium.sty`](latex/podium.sty) next to your `.tex` file, or upload it to the Overleaf project. (Overleaf updates its TeX Live once a year, so this stays the way there until then.)
 
 **Starting fresh?** [`latex/template`](latex/template) is a clean, ready-to-use Beamer theme with title page, footer, logo slot, section dividers and a closing slide, with `podium.sty` built in. Upload the folder to Overleaf or copy it locally, then change the title, colour and logo.
 

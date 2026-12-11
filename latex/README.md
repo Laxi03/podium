@@ -7,8 +7,20 @@
 
 ## Install
 
-Copy `podium.sty` next to your `.tex` file, or into your local texmf tree
-(macOS: `~/Library/texmf/tex/latex/podium/`, Linux: `~/texmf/tex/latex/podium/`, then run `texhash` if needed). On Overleaf, upload it to the project.
+**From CTAN (TeX Live, MiKTeX).** `podium` was submitted to CTAN in December 2026 and is waiting for review. Once it is listed at [ctan.org/pkg/podium](https://ctan.org/pkg/podium), update your distribution (`tlmgr update --self --all`, or the MiKTeX console) and `\usepackage{podium}` works everywhere.
+
+**For all your documents, right now** (macOS and Linux): copy it into your personal texmf tree.
+
+```bash
+dir="$(kpsewhich -var-value TEXMFHOME)/tex/latex/podium"
+mkdir -p "$dir" && curl -fsSL -o "$dir/podium.sty" https://raw.githubusercontent.com/Laxi03/podium/main/latex/podium.sty
+```
+
+On Windows with MiKTeX, put it in a folder registered as a root in the MiKTeX console (Settings → Directories) under `tex/latex/podium/`, then refresh the file name database.
+
+**For one project:** copy `podium.sty` next to your `.tex` file. On Overleaf, upload it to the project.
+
+Documentation: [`podium-doc.tex`](podium-doc.tex) (compiled PDF on CTAN once listed).
 
 ## Use
 

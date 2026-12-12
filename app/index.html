@@ -143,14 +143,23 @@ body.app{user-select:none}body.app #notes{user-select:text}
 </div>
 <div id="toast"></div>
 
-<!-- PDF engine: bundled in the Mac app, from the CDN when opened in a browser -->
-<script src="../node_modules/pdfjs-dist/build/pdf.min.js"></script>
+<!-- PDF engine: bundled in the desktop apps, from the CDN when Podium.html is opened in a browser.
+     The legacy build supports older browsers too. Keep PDFJS_VERSION in sync with package.json. -->
 <script>
-  window.PDFJS_WORKER = '../node_modules/pdfjs-dist/build/pdf.worker.min.js';
-  if (!window.pdfjsLib) {
-    window.PDFJS_WORKER = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-    document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"><\/script>');
-  }
+  window.PDFJS_VERSION = '6.2.108';
+  window.pdfReady = (async () => {
+    const local = '../node_modules/pdfjs-dist/legacy/build/';
+    const cdn = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@' + window.PDFJS_VERSION + '/legacy/build/';
+    for (const base of [local, cdn]) {
+      try {
+        const lib = await import(new URL(base + 'pdf.min.mjs', location.href).href);
+        lib.GlobalWorkerOptions.workerSrc = new URL(base + 'pdf.worker.min.mjs', location.href).href;
+        window.pdfjsLib = lib;
+        return lib;
+      } catch (e) {}
+    }
+    return null;
+  })();
 </script>
 <script>
 {
@@ -166,10 +175,9 @@ const store = {
   set(k, v){ try{ localStorage.setItem('podium.'+k, JSON.stringify(v)); }catch(e){} }
 };
 
-if (!window.pdfjsLib) {
-  document.querySelector('.drop p').textContent = APP ? 'The PDF engine is missing from the app. Rebuild it.' : 'Could not load the PDF engine. Connect to the internet once and reload.';
-}
-else pdfjsLib.GlobalWorkerOptions.workerSrc = window.PDFJS_WORKER;
+window.pdfReady.then(lib => {
+  if (!lib) document.querySelector('.drop p').textContent = APP ? 'The PDF engine is missing from the app. Rebuild it.' : 'Could not load the PDF engine. Connect to the internet once and reload.';
+});
 
 let pdf = null, n = 0, cur = 0, labels = null, split = null, black = false, aud = null;
 const pages = new Map(), noteCache = new Map();
@@ -183,10 +191,12 @@ async function load(file){
   loadBytes(file.name, new Uint8Array(await file.arrayBuffer()));
 }
 async function loadBytes(name, data){
-  if (!data || !window.pdfjsLib) return;
+  if (!data || !(await window.pdfReady)) return;
   try {
     if (audOpen()) { aud.close(); aud = null; updatePresentBtn(); }
-    pdf = await pdfjsLib.getDocument({ data }).promise;
+    // Never compile a PDF's font data into code (CVE-2024-4367, fixed in PDF.js 4.2.67).
+    // PDF.js 6 has no such code path at all; the flag still protects any older copy.
+    pdf = await pdfjsLib.getDocument({ data, isEvalSupported: false }).promise;
   } catch (e) { toast('This file could not be opened as a PDF'); return; }
   n = pdf.numPages; cur = 0; pages.clear(); noteCache.clear();
   try { labels = await pdf.getPageLabels(); } catch (e) { labels = null; }

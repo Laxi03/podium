@@ -15,7 +15,7 @@
     "dist:mas": "electron-builder --mac mas --universal --publish never"
   },
   "dependencies": {
-    "pdfjs-dist": "3.11.174"
+    "pdfjs-dist": "6.2.108"
   },
   "devDependencies": {
     "electron": "33.2.1",
@@ -37,8 +37,8 @@
       "preload.js",
       "build/icon.png",
       "app/**/*",
-      "node_modules/pdfjs-dist/build/pdf.min.js",
-      "node_modules/pdfjs-dist/build/pdf.worker.min.js",
+      "node_modules/pdfjs-dist/legacy/build/pdf.min.mjs",
+      "node_modules/pdfjs-dist/legacy/build/pdf.worker.min.mjs",
       "node_modules/pdfjs-dist/package.json"
     ],
     "mac": {
